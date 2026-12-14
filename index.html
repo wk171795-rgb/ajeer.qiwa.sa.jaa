@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" style="--cookie-consent-bar-height: 285px;"><head>
+    <title>أجير | التحقق من تصريح أجير</title>
+
+    <meta name="description" content="بوابة تهدف إلى تنظيم العمل المؤقت و تيسير الوصول إلى القوى العاملة المتواجدة في المملكة">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="images/ajeer-logo.png">
+    <link rel="canonical" href="">
+    <meta property="og:site_name" content="Ajeer">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="">
+    <meta property="og:description" content="بوابة تهدف إلى تنظيم العمل المؤقت و تيسير الوصول إلى القوى العاملة المتواجدة في المملكة">
+    <meta property="og:url" content="https://ajeer.com.sa">
+    <meta property="og:image" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="بوابة تهدف إلى تنظيم العمل المؤقت و تيسير الوصول إلى القوى العاملة المتواجدة في المملكة">
+    <meta name="twitter:url" content="https://twitter.com/AjeerSA">
+    <meta name="twitter:image" content="">
+    <meta property="og:image:width" content="5472">
+    <meta property="og:image:height" content="3078">
+    <meta content="jP10npQuoWQuo4tQZUcxtvsQR6EoMdO7PdD5Xg7a" name="csrf-token">
+    <link rel="stylesheet" href="css/plugins.css" type="text/css">
+    <link rel="stylesheet" href="css/app.css" type="text/css">
+
+        <style>
+        .verification-page {
+            background: #f7f8f7;
+            min-height: 70vh;
+            padding: 28px 14px 54px;
+        }
+
+        .verification-document {
+            background: #fbfcfb;
+            border: 1px solid #cfd3d8;
+            color: #071017;
+            direction: rtl;
+            margin: 0 auto;
+            max-width: 1040px;
+        }
+
+        .verification-header {
+            border-collapse: collapse;
+            table-layout: fixed;
+            width: 100%;
+        }
+
+        .verification-header td {
+            border: 1px solid #cfd3d8;
+            height: 126px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .verification-header__result {
+            width: 22%;
+        }
+
+        .verification-header__title {
+            width: 48%;
+        }
+
+        .verification-header__logos {
+            width: 30%;
+        }
+
+        .verification-title {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin: 0;
+        }
+
+        .verification-result {
+            display: inline-block;
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.5;
+            padding: 0 12px;
+        }
+
+        .verification-result--valid {
+            color: #176747;
+        }
+
+        .verification-result--expired,
+        .verification-result--canceled,
+        .verification-result--invalid,
+        .verification-result--system,
+        .verification-result--tampered {
+            color: #9f2f23;
+        }
+
+        .verification-result span {
+            display: block;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .verification-logo {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .verification-logo--ajeer {
+            margin-left: 18px;
+            width: 74px;
+        }
+
+        .verification-logo--hrsd {
+            width: 172px;
+        }
+
+        .verification-copy {
+            font-size: 18px;
+            line-height: 1.9;
+            margin: 64px auto 36px;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .verification-copy p {
+            margin: 0;
+        }
+
+        .verification-table {
+            border-collapse: collapse;
+            margin: 0 auto 0;
+            table-layout: fixed;
+            width: calc(100% - 34px);
+        }
+
+        .verification-table + .verification-table {
+            margin-top: 0;
+        }
+
+        .verification-table th,
+        .verification-table td {
+            border: 1px solid #cfd3d8;
+            font-size: 17px;
+            line-height: 1.45;
+            padding: 10px 12px;
+            vertical-align: middle;
+            word-break: break-word;
+        }
+
+        .verification-table__section th {
+            background: #e9eeee;
+            font-size: 19px;
+            font-weight: 700;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .verification-table__label {
+            background: #e9eeee;
+            font-weight: 400;
+            text-align: right;
+            width: 24%;
+        }
+
+        .verification-table__label span {
+            color: #5d686d;
+            display: block;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .verification-table__value {
+            background: #fbfcfb;
+            font-weight: 700;
+            text-align: center;
+            width: 26%;
+        }
+
+        .verification-actions {
+            margin: 24px 17px 0;
+            text-align: center;
+        }
+
+        .verification-actions button {
+            background: #1f6f55;
+            border: 0;
+            color: #fbfcfb;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 11px 22px;
+        }
+
+        @media (max-width: 760px) {
+            .verification-page {
+                padding: 12px 8px 34px;
+            }
+
+            .verification-document {
+                border-width: 1px;
+            }
+
+            .verification-header,
+            .verification-header tbody,
+            .verification-header tr,
+            .verification-header td {
+                display: block;
+                width: 100%;
+            }
+
+            .verification-header td {
+                box-sizing: border-box;
+                height: auto;
+                padding: 18px 10px;
+            }
+
+            .verification-title {
+                font-size: 24px;
+            }
+
+            .verification-copy {
+                font-size: 15px;
+                margin: 30px 16px 24px;
+            }
+
+            .verification-table {
+                width: calc(100% - 16px);
+            }
+
+            .verification-table,
+            .verification-table tbody,
+            .verification-table tr,
+            .verification-table th,
+            .verification-table td {
+                display: block;
+            }
+
+            .verification-table th,
+            .verification-table td {
+                box-sizing: border-box;
+                text-align: right;
+                width: 100%;
+            }
+
+            .verification-table__value {
+                text-align: right;
+            }
+        }
+    </style>
+
+            
+</head>
+<body>
+<div class="qiwa-ajeer-app">
+    <header class="mainHeader">
+        <div class="mainHeader__top">
+            <div class="container-fluid">
+                <div class="mainHeader__logoContainer">
+                    <a href="/">
+                        <img src="images/ajeer-logo.png" alt="Qiwa Ajeer">
+                    </a>
+                </div>
+                <div class="mainHeader__logoContainer mainHeader__logoContainer--right">
+                    <a href="https://mlsd.gov.sa/">
+                        <img src="images/mlsd-logo.png" alt="MLSD">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+    </header>
+    <div class="appBody">
+
+        <div class="content" id="content">
+
+
+            <div>
+                    
+    <main class="verification-page">
+        <div class="verification-document" id="verification-content">
+            <table class="verification-header" dir="rtl">
+                <tbody><tr>
+                    <td class="verification-header__logos">
+                        <img class="verification-logo verification-logo--ajeer" src="images/ajeer-logo.png" alt="أجير">
+                        <img class="verification-logo verification-logo--hrsd" src="images/mlsd-logo.png" alt="وزارة الموارد البشرية والتنمية الاجتماعية">
+                    </td>
+                    <td class="verification-header__title">
+                        <h1 class="verification-title">التحقق من تصريح أجير</h1>
+                    </td>
+                    <td class="verification-header__result">
+                        <strong class="verification-result verification-result--expired">
+                          
+                        </strong>
+                    </td>
+                </tr>
+            </tbody></table>
+
+            <div class="verification-copy">
+                <p></p>
+            </div>
+
+            
+                                            <table class="verification-table" dir="rtl">
+                    <tbody><tr class="verification-table__section">
+                        <th colspan="4">
+                            بيانات التصريح
+                        </th>
+                    </tr>
+                                            <tr>
+                            <th class="verification-table__label">
+                                رقم التصريح
+                            </th>
+                            <td class="verification-table__value">TQ5806782</td>
+
+                                                            <th class="verification-table__label">
+                                    نوع التصريح
+                                </th>
+                                <td class="verification-table__value">تصريح تعاقد أجير</td>
+                                                    </tr>
+                                            <tr>
+                            <th class="verification-table__label">
+                                تاريخ بداية التصريح
+                            </th>
+                            <td class="verification-table__value">2026-10-01</td>
+
+                                                            <th class="verification-table__label">
+                                    تاريخ نهاية التصريح
+                                </th>
+                                <td class="verification-table__value">2027-03-31</td>
+                                                    </tr>
+                                    </tbody></table>
+                                            <table class="verification-table" dir="rtl">
+                    <tbody><tr class="verification-table__section">
+                        <th colspan="4">
+                            بيانات العامل
+                        </th>
+                    </tr>
+                                            <tr>
+                            <th class="verification-table__label">
+                                اسم العامل
+                            </th>
+                            <td class="verification-table__value">WALEED KHAN SHAHBAZ KHAN</td>
+
+                                                            <th class="verification-table__label">
+                                    رقم الهوية / الإقامة
+                                </th>
+                                <td class="verification-table__value">2614269526 </td>
+                                                    </tr>
+                                            <tr>
+                            <th class="verification-table__label">
+                                الجنسية
+                            </th>
+                            <td class="verification-table__value">باكستاني</td>
+
+                                                            <th class="verification-table__label">
+                                    المهنة
+                                </th>
+                                <td class="verification-table__value">عامل تحميل وتنزیل</td>
+                                                    </tr>
+                                            <tr>
+                            <th class="verification-table__label">
+                                الجنس
+                            </th>
+                            <td class="verification-table__value">ذكر</td>
+
+                                                            <th class="verification-table__label">
+                                    تاريخ الميلاد
+                                </th>
+                                <td class="verification-table__value">2003-09-01</td>
+                                                    </tr>
+                                    </tbody></table>
+                                            <table class="verification-table" dir="rtl">
+                    <tbody><tr class="verification-table__section">
+                        <th colspan="4">
+                            بيانات المنشأة
+                        </th>
+                    </tr>
+                                            <tr>
+                            <th class="verification-table__label">
+                                رقم المنشأة
+                            </th>
+                            <td class="verification-table__value">18-4053238</td>
+
+                                                            <th class="verification-table__label">
+                                    اسم المنشأة
+                                </th>
+                                <td class="verification-table__value">شركة مبارك مسعود زبید للماقولات</td>
+                                                    </tr>
+                                    </tbody></table>
+                    </div>
+
+    </main>
+            </div>
+        </div>
+    </div>
+    <footer class="mainFooter ">
+    <div class="mainFooter__top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 col-md-12 col-lg-6 px-5 px-lg-0" style="color: #1F2548;">
+                    <div class="row" style="padding-bottom: 10px;">
+                        <div class="col-md-3">
+                            <div class="mainFooter__topNavTitle mt-5 mt-sm-5 mt-md-0 mt-lg-0 mt-xl-0">
+                                أجير
+                            </div>
+                            <p>
+                                <a href="/about" class="mainFooter__topNavLink">
+                                    عن أجير
+                                </a>
+                            </p>
+                            <p>
+                                <a href="/about_notices" class="mainFooter__topNavLink">
+                                    خدمات أجير
+                                </a>
+                            </p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mainFooter__topNavTitle mt-5 mt-sm-5 mt-md-0 mt-lg-0 mt-xl-0">
+                                الدعم
+                            </div>
+                            <p>
+                                <a href="/support" class="mainFooter__topNavLink">
+                                    الدعم و المساعدة
+                                </a>
+                            </p>
+                            <p>
+                                <a href="/faq" class="mainFooter__topNavLink">
+                                    الأسئلة الشائعة
+                                </a>
+                            </p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mainFooter__topNavTitle mt-5 mt-sm-5 mt-md-0 mt-lg-0 mt-xl-0">
+                                الشروط و الخصوصية
+                            </div>
+                            <p>
+                                <a href="/terms" class="mainFooter__topNavLink">
+                                    الشروط والأحكام
+                                </a>
+                            </p>
+                            <p>
+                                <a href="/privacy_policy" class="mainFooter__topNavLink">
+                                    سياسة الخصوصية
+                                </a>
+                            </p>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="mainFooter__topNavTitle mt-5 mt-sm-5 mt-md-0 mt-lg-0 mt-xl-0">
+                                تواصل معنا
+                            </div>
+                            <p>
+                                <a href="https://twitter.com/AjeerSA" target="_blank" rel="noopener noreferrer" class="mainFooter__socialsLink d-inline-block px-2">
+                                    <img src="images/x-twitter.svg" alt="X" style="width: 1.4rem; height: 1.45rem;">
+                                </a>
+                                <a href="mailto:support@ajeer.com.sa" aria-label="تواصل معنا عبر البريد الإلكتروني support@ajeer.com.sa" target="_blank" rel="noopener noreferrer" class="mainFooter__socialsLink d-inline-block px-2">
+                                    <i class="icon-send" style="font-size: 1.5rem;"></i>
+                                </a>
+                                <a href="tel:920011040" aria-label="تواصل معنا عبر الهاتف 920011040" class="mainFooter__socialsLink d-inline-block px-2">
+                                    <i class="icon-phone" style="font-size: 1.4rem;"></i>
+                                </a>
+                            </p>
+                        </div>
+                        <hr class="hr d-block d-md-none mt-5">
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-12 col-lg-6">
+                    <div class="">
+                        <div class="d-none d-md-block">
+                            <div class="d-flex flex-row align-items-center">
+                                <div class="p-2">
+                                    <div class="mainFooter__topNavLogo px-3">
+                                        <a href="https://mlsd.gov.sa/" target="_blank" rel="noopener noreferrer">
+                                            <img src="images/mlsd-logo.png" alt="MLSD" height="50">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="p-2">
+                                    <div class="mainFooter__topNavLogo px-3">
+                                        <a href="https://takamolholding.com/" target="_blank" rel="noopener noreferrer">
+                                            <img src="images/takamol-logo.png" alt="Takamol" height="50">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="p-2" style="border-left: solid 1px #EBEBEB;">
+                                    <div class="mainFooter__topNavLogo px-3">
+                                        <a href="https://tamkeentech.sa/" target="_blank" rel="noopener noreferrer">
+                                            <img src="images/tamkeen-logo-1.svg" alt="Tamkeen" height="50">
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="p-2">
+                                    <div class="mainFooter__topNavLogo px-1">
+                                        <a href="https://raqmi.dga.gov.sa/platforms/DigitalStamp/ShowCertificate/441" target="_blank" rel="noopener noreferrer">
+                                            <img src="images/digital-govt-auth-logo.svg" alt="Tamkeen" style="max-width: 300px;">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--For mobile-->
+                        <div class="d-block d-md-none">
+                            <div class="d-flex flex-row justify-content-center align-items-center">
+                                <div class="w-50" style="border-left: solid 2px #EBEBEB; width: 50%;">
+                                    <div class="p-2">
+                                        <div class="mainFooter__topNavLogo px-3">
+                                            <a href="https://mlsd.gov.sa/" target="_blank" rel="noopener noreferrer">
+                                                <img src="images/mlsd-logo.png" alt="MLSD" height="50">
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="p-2">
+                                        <div class="mainFooter__topNavLogo px-3">
+                                            <a href="https://takamolholding.com/" target="_blank" rel="noopener noreferrer">
+                                                <img src="images/takamol-logo.png" alt="Takamol" height="50">
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="p-2">
+                                        <div class="mainFooter__topNavLogo px-3">
+                                            <a href="https://tamkeentech.sa/" target="_blank" rel="noopener noreferrer">
+                                                <img src="images/tamkeen-logo-1.svg" alt="Tamkeen" height="50">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-50">
+                                    <div class="p-2">
+                                        <div class="mainFooter__topNavLogo px-1">
+                                            <a href="https://raqmi.dga.gov.sa/platforms/DigitalStamp/ShowCertificate/441" target="_blank" rel="noopener noreferrer">
+                                                <img src="images/digital-govt-auth-logo.svg" alt="Tamkeen" style="max-width: 300px;">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--Hiding old main footer instead of removing-->
+    <div class="mainFooter__bottom d-none">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 col-lg-4">
+                    <div class="mainFooter__appLogo">
+                        <a href="#">
+                            <img src="images/ajeer-logo.png" alt="Qiwa Ajeer">
+                        </a>
+                    </div>
+                    <div class="mainFooter__bottomNav">
+                        <ul class="mainFooter__bottomNavList">
+                            <li class="mainFooter__bottomNavItem">
+                                <a href="/terms" class="mainFooter__bottomNavItemLink">
+                                    الشروط والأحكام
+                                </a>
+                            </li>
+                            <li class="mainFooter__bottomNavItem">
+                                <a href="/privacy_policy" class="mainFooter__bottomNavItemLink">
+                                    سياسة الخصوصية
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="mainFooter__bottomNav">
+                        <ul class="mainFooter__bottomNavList">
+                            <li class="mainFooter__bottomNavItem">
+                                تطوير شركة تمكين للتقنيات - بدعم من وزارة الموارد البشرية والتنمية الإجتماعية
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <div class="mainFooter__langs d-block">
+
+                    </div>
+                    <div class="mainFooter__socials">
+                        <ul class="mainFooter__socialsList">
+                            <li class="mainFooter__socialsListItem">
+                                <a href="mailto:support@ajeer.com.sa" aria-label="تواصل معنا عبر البريد الإلكتروني support@ajeer.com.sa" target="_blank" rel="noopener noreferrer" class="mainFooter__socialsLink">
+                                    <i class="icon-send" style="font-size: 1.5rem;"></i>
+                                </a>
+                            </li>
+                            <li class="mainFooter__socialsListItem">
+                                <a href="tel:920011040" aria-label="تواصل معنا عبر الهاتف 920011040" class="mainFooter__socialsLink">
+                                    <i class="icon-phone" style="font-size: 1.4rem;"></i>
+                                </a>
+                            </li>
+                            <li class="mainFooter__socialsListItem">
+                                <a href="https://twitter.com/AjeerSA" target="_blank" rel="noopener noreferrer" class="mainFooter__socialsLink">
+                                    <img src="images/x-twitter.svg" alt="X" style="width: 1.4rem; height: 1.45rem;">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</div>
+<script type="text/javascript" src="js/vendors.js"></script>
+<script type="text/javascript" src="js/plugins.js"></script>
+<script type="text/javascript" src="js/app.js"></script>
+<script>
+    window.onload = function() {
+                                    }
+</script>
+    <script>
+        window.setTimeout(function () {
+            window.location.href = "https:\/\/ajeer.qiwa.sa\/landing";
+        }, 600000);
+    </script>
+<div id="root"></div><script type="text/javascript" src="js/bundle_new.js" id="labibaWebChat" cdn="https://bot.labibabot.com" storyid="28c9f270-a860-4e96-8275-49659eba48af" baseurl="https://bot.labibabot.com" async=""></script>
+<style id="cookieConsentBarStyle">
+        
+        #labibaWebBotDiv .e7t7c040:has(#minimizedChat):not(:has(#defaultfont2, #titlebarlabiba)) {
+            translate: 0 calc(-1 * var(--cookie-consent-bar-height));
+        }
+        
+        #labibaWebBotDiv:has(#minimizedChat):not(:has(#defaultfont2, #titlebarlabiba)) { position: relative; z-index: 1029 !important; }
+
+        
+                            @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-display: swap; font-weight: 400;
+            src: url("fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1; }
+                    @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-display: swap; font-weight: 400;
+            src: url("fonts/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+                                        @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-display: swap; font-weight: 500;
+            src: url("fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1; }
+                    @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-display: swap; font-weight: 500;
+            src: url("fonts/ibm-plex-sans-arabic-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+                                        @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-display: swap; font-weight: 600;
+            src: url("fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1; }
+                    @font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-display: swap; font-weight: 600;
+            src: url("fonts/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+                    
+        .cookieConsentBar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; background: #fff; border-top: 1px solid #d2d6db;
+            box-shadow: 0 -12px 32px rgba(16, 24, 40, .16), 0 -2px 8px rgba(16, 24, 40, .08);
+            font-family: "IBM Plex Sans Arabic", sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; color: #384250;
+            text-align: start; letter-spacing: normal; text-transform: none;
+            animation: cookieConsentBarEnter 300ms cubic-bezier(.16, 1, .3, 1) both; }
+        .cookieConsentBar *, .cookieConsentBar *::before, .cookieConsentBar *::after { box-sizing: border-box; }
+        @keyframes cookieConsentBarEnter { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .cookieConsentBar { animation: none; } }
+        @media print { .cookieConsentBar { display: none; } }
+
+        
+        .cookieConsentBar__inner { width: 100%; max-width: 90%; margin: 0 auto; padding: 24px 0;
+            display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+        @media (min-width: 768px) { .cookieConsentBar__inner { max-width: 688px; } }
+        @media (min-width: 1024px) { .cookieConsentBar__inner { max-width: 960px; } }
+        @media (min-width: 1280px) { .cookieConsentBar__inner { max-width: 1200px; } }
+        @media (min-width: 1536px) { .cookieConsentBar__inner { max-width: 1440px; } }
+
+        .cookieConsentBar__head { display: flex; width: 100%; align-items: center; gap: 16px; }
+        .cookieConsentBar__icon { display: flex; width: 40px; height: 40px; flex-shrink: 0; align-items: center; justify-content: center;
+            border-radius: 9999px; background: #f3fcf6; color: #1b8354; }
+        .cookieConsentBar__icon svg { display: block; width: 20px; height: 20px; }
+        .cookieConsentBar__title { margin: 0; padding: 0; color: #161616; font-family: inherit; font-size: 18px; line-height: 28px; font-weight: 600; text-align: start; }
+        .cookieConsentBar__text { width: 100%; margin: 0; color: #384250; font-size: 16px; line-height: 24px; text-align: start; }
+        .cookieConsentBar__text a { border-radius: 2px; color: #1b8354; text-decoration: underline; text-underline-offset: 2px; }
+        .cookieConsentBar__text a:hover { color: #156a44; }
+        .cookieConsentBar__text a:focus-visible { outline: none; box-shadow: 0 0 0 2px #1b8354; }
+
+        .cookieConsentBar__choices { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+        .cookieConsentBar__choice { display: flex; align-items: center; gap: 8px; }
+        .cookieConsentBar__choice label { display: inline; margin: 0; padding: 0; color: #161616; font-size: 16px; line-height: 24px; font-weight: 500; }
+        .cookieConsentBar__choice input:not(:disabled) + label { cursor: pointer; }
+        
+        .cookieConsentBar__checkbox { -webkit-appearance: none; appearance: none; position: static; display: inline-block; visibility: visible; opacity: 1;
+            width: 24px; height: 24px; flex-shrink: 0; margin: 0; padding: 0; border: 1px solid #6c737f; border-radius: 2px;
+            background: transparent no-repeat center / 14px 14px; box-shadow: none; outline: none; cursor: pointer; transition: box-shadow .15s; }
+        .cookieConsentBar__checkbox:checked { border-color: #1b8354; background-color: #1b8354;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+        .cookieConsentBar__checkbox:disabled { opacity: .5; cursor: not-allowed; }
+        .cookieConsentBar__checkbox:focus-visible { border-color: #1b8354; box-shadow: 0 0 0 3px #e5e7eb; }
+
+        .cookieConsentBar__confirm { display: flex; width: 100%; height: 40px; margin: 0; padding: 0 16px; align-items: center; justify-content: center;
+            border: 0; border-radius: 4px; background: #1b8354; color: #fff; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500;
+            cursor: pointer; transition: background-color .15s cubic-bezier(.4, 0, .2, 1); }
+        .cookieConsentBar__confirm:hover { background: #156a44; }
+        .cookieConsentBar__confirm:active { background: #104631; }
+        .cookieConsentBar__confirm:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0d121c; }
+    </style>
+    
+    <section class="cookieConsentBar" id="cookieConsentBar" aria-labelledby="cookieConsentBarTitle" lang="ar" dir="rtl">
+        <div class="cookieConsentBar__inner">
+            <div class="cookieConsentBar__head">
+                <span class="cookieConsentBar__icon">
+                    
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M12.0579 22C16.9725 22 21.0638 18.4937 21.9416 13.8586C22.1996 12.4967 21.5931 12.5686 20.3101 12.3438C19.3996 12.1844 18.5498 11.5667 18.2333 10.588C18.0178 9.9216 17.9376 9.89475 17.2352 9.86554C15.7861 9.80529 14.625 8.2689 15.2032 7.02602C15.419 6.56236 15.412 6.50892 15.0078 6.19448C14.3005 5.6443 13.9706 4.6166 14.0978 3.62604C14.2347 2.5591 14.3147 2.1747 13.1854 2.05455C7.45657 1.44501 2 6.0196 2 11.9948C2 17.5205 6.50308 22 12.0579 22Z" stroke="currentColor" stroke-width="1.5"></path>
+                        <path d="M12.0078 18L11.9988 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        <path d="M10 6L9 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+                        <path d="M17 14L16 15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+                        <path d="M7 15L8 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+                        <path d="M11.125 12H11M11.25 12C11.25 12.1381 11.1381 12.25 11 12.25C10.8619 12.25 10.75 12.1381 10.75 12C10.75 11.8619 10.8619 11.75 11 11.75C11.1381 11.75 11.25 11.8619 11.25 12Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+                        <path d="M6.125 10H6M6.25 10C6.25 10.1381 6.13807 10.25 6 10.25C5.86193 10.25 5.75 10.1381 5.75 10C5.75 9.86193 5.86193 9.75 6 9.75C6.13807 9.75 6.25 9.86193 6.25 10Z" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+                    </svg>
+                </span>
+                <h2 class="cookieConsentBar__title" id="cookieConsentBarTitle">ملفات تعريف الارتباط</h2>
+            </div>
+            <p class="cookieConsentBar__text">
+                نستخدم ملفات تعريف الارتباط الضرورية لضمان عمل منصة أجير بشكل صحيح، وبموافقتك نستخدم أيضاً ملفات تعريف الارتباط الاختيارية لتحسين وظائف الموقع وتحليل أدائه ودعم الإعلانات الموجهة. اقرأ المزيد في
+                <a href="https://ajeer.qiwa.sa/privacy_policy" target="_blank" rel="noopener">سياسة الخصوصية</a>.
+            </p>
+            <div class="cookieConsentBar__choices">
+                <div class="cookieConsentBar__choice">
+                    <input type="checkbox" class="cookieConsentBar__checkbox" id="cookieConsentNecessary" checked="" disabled="">
+                    <label for="cookieConsentNecessary">ملفات تعريف الارتباط الضرورية (مفعّلة دائماً)</label>
+                </div>
+                <div class="cookieConsentBar__choice">
+                    <input type="checkbox" class="cookieConsentBar__checkbox" id="cookieConsentOptional">
+                    <label for="cookieConsentOptional">ملفات تعريف الارتباط الاختيارية</label>
+                </div>
+            </div>
+            <button type="button" class="cookieConsentBar__confirm" id="cookieConsentConfirm">تأكيد</button>
+        </div>
+    </section>
+    <script>
+        // The bar's height changes with the screen width and the language; Labiba moves up by it (see the style above).
+        new ResizeObserver(function (entries) {
+            document.documentElement.style.setProperty('--cookie-consent-bar-height', entries[0].target.offsetHeight + 'px');
+        }).observe(document.getElementById('cookieConsentBar'));
+
+        document.getElementById('cookieConsentConfirm').addEventListener('click', function () {
+            const value = document.getElementById('cookieConsentOptional').checked ? "all" : "necessary";
+            // Written as the landing page's bar writes it: one year, every path. Optional scripts start from the next page.
+            const secure = location.protocol === 'https:' ? ';secure' : '';
+            document.cookie = "cookie_consent" + '=' + value + ';path=/;max-age=31536000;samesite=lax' + secure;
+            document.getElementById('cookieConsentBar').remove();
+            document.getElementById('cookieConsentBarStyle').remove();
+        });
+    </script>
+
+
+</body></html>
